@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronómetro y Cuenta Atrás</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      padding: 48px 24px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #333;
+      letter-spacing: 0.05em;
+    }
+
+    .widget {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .widget h2 {
+      font-size: 1rem;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .display {
+      background: #dce6f7;
+      border: 3px solid #444;
+      border-radius: 16px;
+      padding: 18px 32px 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 340px;
+      justify-content: center;
+    }
+
+    .display-time {
+      font-size: 4rem;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      color: #111;
+      line-height: 1;
+    }
+
+    .display-ms {
+      font-size: 1rem;
+      font-family: 'Courier New', monospace;
+      color: #111;
+      padding-bottom: 6px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 32px;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      min-width: 120px;
+      transition: opacity 0.1s;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    .btn-start {
+      background: #22cc22;
+      color: #111;
+    }
+
+    .btn-clear {
+      background: #ee1111;
+      color: #111;
+    }
+
+    .countdown-input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .countdown-input-row label {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .countdown-input-row input {
+      width: 90px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      border: 2px solid #aaa;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .divider {
+      width: 100%;
+      max-width: 420px;
+      border: none;
+      border-top: 2px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cronómetro -->
+  <section class="widget">
+    <h2>Cronómetro</h2>
+    <div class="display">
+      <span class="display-time" id="stopwatch-display-time">00:00:00</span>
+      <span class="display-ms" id="stopwatch-display-ms">000</span>
+    </div>
+    <div class="controls">
+      <button class="btn-start" id="stopwatch-start">Start</button>
+      <button class="btn-clear" id="stopwatch-clear">Clear</button>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Cuenta atrás -->
+  <section class="widget">
+    <h2>Cuenta Atrás</h2>
+    <div class="display">
+      <span class="display-time" id="countdown-display-time">00:00:00</span>
+      <span class="display-ms" id="countdown-display-ms">000</span>
+    </div>
+    <div class="countdown-input-row">
+      <label for="countdown-input">Segundos:</label>
+      <input type="number" id="countdown-input" min="1" placeholder="60">
+    </div>
+    <div class="controls">
+      <button class="btn-start" id="countdown-start">Start</button>
+      <button class="btn-clear" id="countdown-clear">Clear</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

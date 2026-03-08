@@ -1,0 +1,148 @@
+---
+description: Ciclo TDD sencillo para ejercicios con JavaScript
+alwaysApply: true
+---
+
+# Desarrollo Dirigido por Tests (TDD)
+
+Sigue siempre el ciclo completo.
+
+## 0. RAZONAR
+
+Antes de escribir código:
+
+- entiende el problema y el comportamiento esperado
+- identifica qué parte es lógica pura y qué parte es DOM o eventos
+- crea una lista de casos en el fichero de test como TODO
+- ordena los casos de menor a mayor dificultad:
+  - primero happy path
+  - después casos alternativos
+  - finalmente casos límite
+- empieza siempre por el caso más simple
+
+Para aplicaciones con HTML y JavaScript:
+
+- prioriza tests sobre funciones puras
+- deja el cableado con DOM para el final
+- evita empezar testeando clicks, selectores o render si antes no has aislado la lógica
+
+## 1. ROJO
+
+Escribe primero el test del siguiente caso.
+
+- toma el primer caso pendiente
+- escribe un test que describa el comportamiento observable
+- si hace falta, escribe el mínimo código para que compile
+- ejecuta el test
+- el test debe fallar por el motivo esperado
+
+Preguntas guía:
+
+- ¿qué comportamiento quiero comprobar?
+- ¿cómo sabré que funciona?
+- ¿cuál es el caso más simple que aporta valor?
+
+## 2. VERDE
+
+Implementa el mínimo código necesario para hacer pasar el test.
+
+- elige la transformación más simple posible
+- no optimices antes de tiempo
+- no generalices antes de necesitarlo
+- no añadas comportamiento sin test
+- cuando el test pase, detente
+
+## 3. REFACTORIZAR
+
+Con los tests en verde:
+
+- mejora nombres
+- simplifica condiciones
+- elimina duplicación evidente
+- extrae funciones si mejora claramente la intención
+- mantén separadas la lógica, el estado, los eventos y el DOM
+
+Aplica estas reglas:
+
+- funciones con una sola responsabilidad
+- nombres claros, verbo + objeto
+- guard clauses cuando ayuden a la claridad
+- sin flags booleanos para alterar comportamiento si puede evitarse
+- preferir funciones puras cuando sea posible
+
+## 4. REEVALUAR
+
+Antes de continuar:
+
+- revisa la lista de casos pendientes
+- confirma cuál es ahora el siguiente caso más simple
+- reordena si hace falta
+- marca el caso completado
+- vuelve al paso de ROJO
+
+---
+
+# TPP
+
+Durante VERDE, elige la transformación más simple que haga pasar el test.
+
+Orden orientativo de menor a mayor complejidad:
+
+1. no tener código a devolver un valor simple
+2. devolver una constante
+3. usar un parámetro
+4. añadir una línea más de código
+5. introducir un condicional
+6. introducir una colección
+7. extraer una función
+8. introducir un bucle
+9. introducir mutación de estado
+
+Principio:
+
+- elige siempre el paso más pequeño que permita avanzar
+- evita diseñar por adelantado
+- prefiere simplicidad antes que generalidad
+
+---
+
+# Aplicación práctica en JavaScript
+
+En ejercicios con HTML y JavaScript, aplica TDD sobre piezas pequeñas de lógica como estas:
+
+- formatear tiempo
+- calcular tiempo transcurrido
+- calcular tiempo restante
+- comprobar si una cuenta atrás ha terminado
+- normalizar una entrada del usuario
+
+Evita empezar por:
+
+- manipulación directa del DOM
+- listeners
+- querySelector
+- setInterval conectado a la UI
+
+Primero prueba la lógica.
+Después conecta esa lógica al DOM con el mínimo código posible.
+
+---
+
+# Ejemplo
+
+```javascript
+function assertEqual(actual, expected, message) {
+  if (actual !== expected) {
+    throw new Error(`${message} | esperado: ${expected}, recibido: ${actual}`)
+  }
+}
+
+function test(name, fn) {
+  try {
+    fn()
+    console.log(`✅ ${name}`)
+  } catch (error) {
+    console.error(`❌ ${name}`)
+    console.error(error.message)
+  }
+}
